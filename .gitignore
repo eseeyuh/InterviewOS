@@ -1,0 +1,86 @@
+# Dependencies, generated builds and test results
+node_modules/
+dist/
+release/
+release-security/
+build/
+out/
+coverage/
+test-results/
+playwright-report/
+.vite/
+.cache/
+*.tsbuildinfo
+*.exe
+*.dll
+*.msi
+*.asar
+*.zip
+*.7z
+*.tar
+*.gz
+*.blockmap
+
+# Electron profiles, workspace databases and backups
+userData/
+user-data/
+profiles/
+InterviewOS/
+Local Storage/
+Session Storage/
+Cache/
+Code Cache/
+GPUCache/
+Network/
+Crashpad/
+Preferences
+Local State
+Cookies*
+*.sqlite*
+*.db
+*.db-*
+*.db3*
+*.vault*
+installation.id*
+*.bak
+*.backup
+*.tmp
+*.dmp
+*.log*
+logs/
+tmp/
+
+# Personal uploads, reports and exports
+resumes/
+uploads/
+exports/
+backups/
+diagnostics/
+*.pdf
+*.doc
+*.docx
+*.txt
+*.csv
+*.jsonl
+*.json
+!package.json
+!package-lock.json
+!tsconfig.json
+
+# Local secrets and development settings
+.env*
+.npmrc
+*.pem
+*.pfx
+*.p12
+*.key
+*.jks
+*.cer
+*.crt
+*.kdbx
+.ssh/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -1,0 +1,95 @@
+{
+  "name": "interviewos",
+  "version": "0.1.0-alpha",
+  "description": "Evidence-based interview preparation",
+  "author": "InterviewOS contributors",
+  "license": "MIT",
+  "main": "dist/main.cjs",
+  "type": "module",
+  "scripts": {
+    "dev": "npm run build && electron .",
+    "build": "vite build && esbuild src/main/index.ts src/preload.ts src/main/document-worker.ts --platform=node --bundle --external:electron --packages=external --outdir=dist --out-extension:.js=.cjs && node scripts/main.js",
+    "start": "electron .",
+    "package": "npm run build && electron-builder --win --dir",
+    "test": "vitest run tests/unit",
+    "e2e": "npm run build && playwright test",
+    "lint": "eslint src tests",
+    "typecheck": "tsc --noEmit",
+    "format": "prettier --write src tests scripts",
+    "evaluate": "vitest run tests/unit/evaluation.test.ts",
+    "test:security": "npm run build && vitest run tests/security",
+    "evaluate:security": "vitest run tests/security/evaluation.test.ts",
+    "check:release": "node scripts/check-release.js",
+    "sbom": "node scripts/sbom.js",
+    "test:packaged": "node scripts/smoke.js",
+    "check:static": "node scripts/static.js"
+  },
+  "build": {
+    "appId": "org.interviewos.desktop",
+    "productName": "InterviewOS",
+    "files": [
+      "dist/**/*",
+      "!**/*.map",
+      "!**/*.ts",
+      "!**/test.js",
+      "!**/node_modules/{lucide-react,@fontsource-variable,react,react-dom,react-router,react-router-dom,zustand,scheduler}/**/*"
+    ],
+    "win": {
+      "signAndEditExecutable": false
+    },
+    "npmRebuild": false,
+    "directories": {
+      "output": "release-security"
+    },
+    "electronDist": "node_modules/electron/dist",
+    "electronFuses": {
+      "runAsNode": false,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "enableNodeCliInspectArguments": false,
+      "enableEmbeddedAsarIntegrityValidation": true,
+      "onlyLoadAppFromAsar": true
+    },
+    "afterPack": "./scripts/after-pack.cjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2",
+    "eslint": "^9.39.5",
+    "jszip": "^3.10.2",
+    "prettier": "^3.10.3",
+    "tailwindcss": "^4.3.5",
+    "typescript": "5.9",
+    "typescript-eslint": "^8.77.0",
+    "vite": "^7.3.8",
+    "vitest": "^4.1.12",
+    "@types/yauzl": "^2.10.3",
+    "@electron/asar": "3.4.1",
+    "@electron/fuses": "1.8.0"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.2",
+    "eventsource-parser": "^4.1.3",
+    "htmlparser2": "^12.0.0",
+    "ipaddr.js": "^2.5.0",
+    "jose": "^6.3.1",
+    "lucide-react": "^1.96.0",
+    "pdfjs-dist": "^6.5.438",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.8",
+    "zod": "^4.6.7",
+    "zustand": "^5.1.1",
+    "yauzl": "^3.2.0"
+  },
+  "overrides": {
+    "semver@7.7.4": "7.8.6",
+    "minimatch@>=7 <11.0.8": "11.0.22",
+    "tar": "^8.0.2"
+  }
+}

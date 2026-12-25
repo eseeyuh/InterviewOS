@@ -1,0 +1,58 @@
+name: Approved candidate provenance
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  build:
+    if: vars.ENABLE_BINARY_PROVENANCE == 'true' && startsWith(github.ref, 'refs/tags/v') && github.ref_protected
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24.18.0'
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts
+      - run: npm audit --audit-level=high
+      - run: npm audit --omit=dev
+      - run: npm run check:static
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test
+      - run: npm run test:security
+      - run: npm run e2e
+      - run: npm run package
+      - run: npm run check:release
+      - run: npm run test:packaged
+      - run: npm run sbom
+      - run: tar.exe -a -cf release-security/InterviewOS-Windows-x64.zip -C release-security/win-unpacked .
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: candidate
+          if-no-files-found: error
+          path: |
+            release-security/*.zip
+            release-security/*.cdx.json
+  attest:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: release-approval
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read
+      id-token: write
+      attestations: write
+      artifact-metadata: write
+    steps:
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131
+        with:
+          name: candidate
+      - uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6
+        with:
+          subject-path: |
+            InterviewOS-Windows-x64.zip
+            InterviewOS.cdx.json
